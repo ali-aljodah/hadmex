@@ -9,6 +9,7 @@ import { NumInput } from "../components/NumInput";
 import { Empty, Sheet, Thumb } from "../components/ui";
 import { REST_OPTIONS } from "./Programs";
 import { MiniMap } from "../components/BodyMap";
+import { Alternatives } from "../components/Alternatives";
 import { fineLabel, targetsOf } from "../lib/anatomy";
 
 const KIND_NEXT: Record<SetKind, SetKind> = { N: "W", W: "F", F: "D", D: "N" };
@@ -22,6 +23,7 @@ export default function Logger() {
   const nav = useNavigate();
   const [now, setNow] = useState(Date.now());
   const [menu, setMenu] = useState<number | null>(null);
+  const [swap, setSwap] = useState<number | null>(null);
   const [finishing, setFinishing] = useState(false);
 
   // Load once from the database; after that this screen owns the draft and writes it back.
@@ -220,6 +222,15 @@ export default function Logger() {
                 ↓ Move down
               </button>
             </div>
+            <button
+              className="btn primary"
+              onClick={() => {
+                setSwap(menu);
+                setMenu(null);
+              }}
+            >
+              ⇄ Swap: same muscle, other equipment · استبدال
+            </button>
             <Link className="btn" to={`/exercise/${encodeURIComponent(draft.exercises[menu].exerciseId)}`}>
               Exercise details & history
             </Link>
@@ -233,6 +244,31 @@ export default function Logger() {
               Remove exercise
             </button>
           </div>
+        )}
+      </Sheet>
+
+      <Sheet open={swap !== null} onClose={() => setSwap(null)} title="Swap exercise · استبدال التمرين">
+        {swap !== null && byId.get(draft.exercises[swap]?.exerciseId) && (
+          <Alternatives
+            ex={byId.get(draft.exercises[swap].exerciseId)!}
+            onPick={(alt) => {
+              const old = draft.exercises[swap];
+              // Keep the set plan (count, reps, types); clear weights since the equipment changed.
+              const sets = old.sets.map((s) => (s.done ? s : { ...s, weight: undefined }));
+              const next = { ...old, exerciseId: alt.id, sets: old.sets.some((s) => s.done) ? old.sets : sets };
+              const exercises = old.sets.some((s) => s.done)
+                ? // Sets already done stay with the old exercise; the swap continues with the remaining ones.
+                  [
+                    ...draft.exercises.slice(0, swap),
+                    { ...old, sets: old.sets.filter((s) => s.done) },
+                    { ...old, exerciseId: alt.id, sets: old.sets.filter((s) => !s.done).map((s) => ({ ...s, weight: undefined })) },
+                    ...draft.exercises.slice(swap + 1),
+                  ].filter((e) => e.sets.length > 0)
+                : draft.exercises.map((e, j) => (j === swap ? next : e));
+              commit({ ...draft, exercises });
+              setSwap(null);
+            }}
+          />
         )}
       </Sheet>
 

@@ -7,7 +7,8 @@ import { newLoggedExercise, DEFAULT_REST } from "../lib/active";
 import { Sheet, Thumb, TopBar } from "../components/ui";
 import { MiniMap } from "../components/BodyMap";
 import { muscleLabel } from "../lib/muscles";
-import { fineLabel, targetsOf } from "../lib/anatomy";
+import { FINE_INFO, FINE_ORDER, fineLabel, targetsOf, type Fine } from "../lib/anatomy";
+import { EQUIPMENT_AR, equipmentLabel } from "../lib/alternatives";
 
 /**
  * Exercise library. With ?pick=log or ?pick=routine:<id> it becomes a multi-select picker
@@ -31,10 +32,11 @@ export default function Exercises() {
     const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     return list.filter((e) => {
       if (onlyFav && !favSet.has(e.id)) return false;
-      if (muscle && !e.primary.includes(muscle)) return false;
+      if (muscle && !targetsOf(e).primary.includes(muscle as Fine)) return false;
       if (equip && e.equipment !== equip) return false;
       if (words.length) {
-        const hay = `${e.name} ${e.equipment} ${e.primary.join(" ")}`.toLowerCase();
+        const t = targetsOf(e).primary.map((f) => `${FINE_INFO[f].en} ${FINE_INFO[f].ar}`).join(" ");
+        const hay = `${e.name} ${e.equipment} ${EQUIPMENT_AR[e.equipment] ?? ""} ${e.primary.join(" ")} ${t}`.toLowerCase();
         return words.every((w) => hay.includes(w));
       }
       return true;
@@ -74,25 +76,41 @@ export default function Exercises() {
         }
       />
       <div className="search stack">
-        <input className="input bidi" dir="auto" placeholder="Search 870+ exercises" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input className="input bidi" dir="auto" placeholder="Search: name, muscle, عضلة، جهاز…" value={q} onChange={(e) => setQ(e.target.value)} />
+        <div className="filter-label">Muscle · العضلة</div>
         <div className="chips">
           <button className={`chip ${onlyFav ? "on" : ""}`} onClick={() => setOnlyFav(!onlyFav)}>
             ★ Favorites
           </button>
-          {MUSCLES.map((m) => (
+          {FINE_ORDER.map((m) => (
             <button key={m} className={`chip ${muscle === m ? "on" : ""}`} onClick={() => setMuscle(muscle === m ? "" : m)}>
-              {muscleLabel(m)}
+              {fineLabel(m)}
             </button>
           ))}
         </div>
-        <select className="input" value={equip} onChange={(e) => setEquip(e.target.value)} aria-label="Equipment">
-          <option value="">All equipment</option>
+        <div className="filter-label">Equipment · الأداة</div>
+        <div className="chips">
+          <button className={`chip ${equip === "" ? "on" : ""}`} onClick={() => setEquip("")}>
+            All · الكل
+          </button>
           {EQUIPMENT.map((x) => (
-            <option key={x} value={x}>
-              {title(x)}
-            </option>
+            <button key={x} className={`chip ${equip === x ? "on" : ""}`} onClick={() => setEquip(equip === x ? "" : x)}>
+              {equipmentLabel(x)}
+            </button>
           ))}
-        </select>
+        </div>
+        {(muscle || equip) && (
+          <div className="row between small">
+            <span className="muted">
+              {shown.length} exercise{shown.length === 1 ? "" : "s"}
+              {muscle && ` · ${FINE_INFO[muscle as Fine].en}`}
+              {equip && ` · ${equipmentLabel(equip)}`}
+            </span>
+            <button className="btn sm ghost" onClick={() => { setMuscle(""); setEquip(""); }}>
+              Clear · مسح
+            </button>
+          </div>
+        )}
       </div>
 
       {!ready && <p className="muted center">Loading…</p>}
@@ -107,7 +125,7 @@ export default function Exercises() {
                   {e.name}
                 </div>
                 <div className="target ellipsis">{targetsOf(e).primary.map(fineLabel).join(" · ")}</div>
-                <div className="tiny muted ellipsis">{title(e.equipment)}</div>
+                <div className="tiny muted ellipsis">{equipmentLabel(e.equipment)}</div>
               </div>
               <MiniMap targets={targetsOf(e)} height={74} />
               {favSet.has(e.id) && <span aria-label="favorite">★</span>}

@@ -66,9 +66,10 @@ function expand(m: string, name: string, role: "primary" | "secondary", ex: Cata
       if (has(name, /decline|dip|high[- ]?to[- ]?low/)) return ["chest"];
       return role === "primary" ? ["chest"] : ["chest"];
     case "shoulders":
+      // Rear first: "rear lateral raise" is a rear-delt move, not a side-delt one.
+      if (has(name, /rear|reverse\b.*fl(y|ye|yes|ies)\b|face pull|bent[- ]over (lateral|dumbbell|cable)? ?raise|reverse pec|bent over low-pulley|external rotation/)) return ["delt_rear"];
       if (has(name, /lateral raise|side raise|side lateral|upright row|lu raise|y[- ]raise/)) return ["delt_side"];
       if (has(name, /front raise|front plate|front dumbbell raise|front cable raise/)) return ["delt_front"];
-      if (has(name, /rear|reverse fly|reverse flye|face pull|bent[- ]over (lateral|dumbbell|cable)? ?raise|reverse pec|bent over low-pulley|external rotation/)) return ["delt_rear"];
       if (has(name, /press|military|arnold|push[- ]press|jerk|handstand|pike/)) return role === "primary" ? ["delt_front", "delt_side"] : ["delt_front"];
       // As a helper: pushing moves use the front delts, pulling moves use the rear delts.
       if (role === "secondary") return ex.force === "pull" ? ["delt_rear"] : ["delt_front"];

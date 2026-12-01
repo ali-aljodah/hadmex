@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "../db";
@@ -6,6 +6,7 @@ import { TYPE_LABEL, title, useCatalog, youtubeUrl } from "../lib/catalog";
 import { bestsOf, epley, fmtKg, workingSets } from "../lib/calc";
 import { BodyMap, MuscleKey, targetsToValues } from "../components/BodyMap";
 import { targetsOf } from "../lib/anatomy";
+import { Alternatives } from "../components/Alternatives";
 import { LineChart } from "../components/Charts";
 import { Empty, ExerciseImages, TopBar, fmtDate } from "../components/ui";
 
@@ -15,7 +16,11 @@ export default function ExerciseDetail() {
   const ex = byId.get(id);
   const fav = useLiveQuery(() => db.favorites.get(id), [id]);
   const workouts = useLiveQuery(() => db.workouts.orderBy("startedAt").toArray(), []);
-  const [tab, setTab] = useState<"about" | "history">("about");
+  const [tab, setTab] = useState<"about" | "alt" | "history">("about");
+  useEffect(() => {
+    setTab("about");
+    window.scrollTo(0, 0);
+  }, [id]);
 
   const sessions = useMemo(
     () =>
@@ -59,12 +64,17 @@ export default function ExerciseDetail() {
         <button className={tab === "about" ? "on" : ""} onClick={() => setTab("about")}>
           About
         </button>
+        <button className={tab === "alt" ? "on" : ""} onClick={() => setTab("alt")}>
+          Alternatives
+        </button>
         <button className={tab === "history" ? "on" : ""} onClick={() => setTab("history")}>
           History ({sessions.length})
         </button>
       </div>
 
-      {tab === "about" ? (
+      {tab === "alt" ? (
+        <Alternatives ex={ex} />
+      ) : tab === "about" ? (
         <div className="stack">
           <div className="card stack">
             <div className="section-title" style={{ margin: 0 }}>
@@ -72,6 +82,9 @@ export default function ExerciseDetail() {
             </div>
             <BodyMap values={targetsToValues(targetsOf(ex))} />
             <MuscleKey targets={targetsOf(ex)} />
+            <button className="btn block" onClick={() => setTab("alt")}>
+              ⇄ Same muscle, other equipment · بدائل (جهاز، كيبل، دمبل…)
+            </button>
           </div>
           <ExerciseImages ex={ex} />
           <a className="btn block" href={youtubeUrl(ex)} target="_blank" rel="noopener noreferrer">
