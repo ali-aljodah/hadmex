@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "../db";
-import { title, useCatalog } from "../lib/catalog";
+import { useCatalog } from "../lib/catalog";
 import {
   MEDAL_ICON,
   RECORD_LABEL,
@@ -19,7 +19,8 @@ import {
   workoutVolume,
 } from "../lib/calc";
 import { getActive, repeatWorkout } from "../lib/active";
-import { BodyMap } from "../components/BodyMap";
+import { BodyMap, MiniMap } from "../components/BodyMap";
+import { muscleLabel } from "../lib/muscles";
 import { Empty, Thumb, TopBar, fmtDate } from "../components/ui";
 
 export default function WorkoutDetail() {
@@ -104,8 +105,10 @@ export default function WorkoutDetail() {
                   <div className="bold bidi ellipsis" dir="auto">
                     {ex?.name ?? e.exerciseId}
                   </div>
+                  {ex && <div className="target ellipsis">{ex.primary.map(muscleLabel).join(" · ")}</div>}
                   <div className="tiny muted">Rest {fmtRest(e.restSeconds)}</div>
                 </div>
+                {ex && <MiniMap primary={ex.primary} secondary={ex.secondary} height={64} />}
               </Link>
               {e.note && (
                 <div className="small bidi muted" dir="auto">
@@ -117,23 +120,27 @@ export default function WorkoutDetail() {
                 const recs = records[i]?.get(k) ?? [];
                 return (
                   <div key={k} className="row small" style={{ alignItems: "flex-start" }}>
-                    <span className={`set-kind ${s.kind}`} style={{ width: 30, height: 26, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 12 }}>
+                    <span className={`set-kind ${s.kind}`} style={{ width: 30, height: 26, flex: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 12 }}>
                       {s.kind === "N" ? n : s.kind}
                     </span>
-                    <span className="grow">
-                      {s.weight != null && s.reps != null && `${s.weight}kg × ${s.reps} reps`}
-                      {s.weight == null && s.reps != null && `${s.reps} reps`}
-                      {s.meters != null && `${s.meters}m `}
-                      {s.seconds != null && `${s.seconds}s`}
-                      {s.reps != null && s.weight ? <span className="muted"> · {fmtKg(setVolume(s))}</span> : null}
-                    </span>
-                    <span className="row" style={{ gap: 4, flexWrap: "wrap", justifyContent: "flex-end" }}>
-                      {recs.map((r) => (
-                        <span key={r.kind} className="medal">
-                          {MEDAL_ICON[r.medal]} {RECORD_LABEL[r.kind]}
+                    <div className="grow stack" style={{ gap: 4 }}>
+                      <span style={{ whiteSpace: "nowrap", lineHeight: "26px" }}>
+                        {s.weight != null && s.reps != null && `${s.weight}kg × ${s.reps} reps`}
+                        {s.weight == null && s.reps != null && `${s.reps} reps`}
+                        {s.meters != null && `${s.meters}m `}
+                        {s.seconds != null && `${s.seconds}s`}
+                        {s.reps != null && s.weight ? <span className="muted"> · {fmtKg(setVolume(s))}</span> : null}
+                      </span>
+                      {recs.length > 0 && (
+                        <span className="row" style={{ gap: 4, flexWrap: "wrap" }}>
+                          {recs.map((r) => (
+                            <span key={r.kind} className="medal">
+                              {MEDAL_ICON[r.medal]} {RECORD_LABEL[r.kind]}
+                            </span>
+                          ))}
                         </span>
-                      ))}
-                    </span>
+                      )}
+                    </div>
                   </div>
                 );
               })}
@@ -162,7 +169,7 @@ export default function WorkoutDetail() {
         {muscleRows.map(([m, v]) => (
           <div key={m} className="stack" style={{ gap: 3 }}>
             <div className="row between small">
-              <span>{title(m)}</span>
+              <span>{muscleLabel(m)}</span>
               <span className="muted">{Math.round((100 * v) / totalMuscle)}%</span>
             </div>
             <div className="progress-line">

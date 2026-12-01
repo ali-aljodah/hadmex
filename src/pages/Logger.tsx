@@ -8,6 +8,8 @@ import { fmtClock, fmtKg, fmtRest, workingSets, workoutVolume } from "../lib/cal
 import { NumInput } from "../components/NumInput";
 import { Empty, Sheet, Thumb } from "../components/ui";
 import { REST_OPTIONS } from "./Programs";
+import { MiniMap } from "../components/BodyMap";
+import { muscleLabel } from "../lib/muscles";
 
 const KIND_NEXT: Record<SetKind, SetKind> = { N: "W", W: "F", F: "D", D: "N" };
 const KIND_NAME: Record<SetKind, string> = { N: "Normal", W: "Warm-up", F: "Failure", D: "Drop set" };
@@ -294,8 +296,10 @@ function ExerciseBlock({
           <div className="bold bidi ellipsis" dir="auto">
             {ex?.name ?? e.exerciseId}
           </div>
+          {ex && <div className="target ellipsis">{ex.primary.map(muscleLabel).join(" · ")}</div>}
           <div className="tiny muted">Rest {fmtRest(e.restSeconds)}</div>
         </div>
+        {ex && <MiniMap primary={ex.primary} secondary={ex.secondary} height={64} />}
         <button className="icon-btn" aria-label="Note" onClick={() => setShowNote(!showNote)}>
           ✎
         </button>

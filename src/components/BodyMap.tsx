@@ -1,84 +1,166 @@
+import { muscleLabel } from "../lib/muscles";
+
 /**
- * HADMEX's own muscle map: a simple front and back figure whose regions light up
- * by intensity (0..1). Keys are the dataset's muscle names.
+ * HADMEX's own anatomical muscle map (front + back). Each muscle is drawn once for the
+ * figure's left side and mirrored. Values are 0..1 intensity per dataset muscle name.
  */
-type Region = { m: string; cx: number; cy: number; rx: number; ry: number };
 
-const mirror = (m: string, cx: number, cy: number, rx: number, ry: number): Region[] => [
-  { m, cx, cy, rx, ry },
-  { m, cx: 120 - cx, cy, rx, ry },
+type Part = { m: string; d: string; mirror?: boolean };
+
+const SILHOUETTE = [
+  // head + neck
+  "M100 8c-12 0-20 10-20 24s8 26 20 26 20-12 20-26-8-24-20-24z",
+  "M88 50h24l4 20H84z",
+  // torso
+  "M64 70q36-10 72 0l8 22q-8 40-12 100-32 16-64 0-4-60-12-100z",
+  // pelvis + legs
+  "M70 186q-8 56-4 116-6 40 2 82h20q6-42 4-82 6-50 8-90 2 40 8 90-2 40 4 82h20q8-42 2-82 4-60-4-116-32 14-60 0z",
+];
+// arms (left; mirrored)
+const ARM = "M64 72q-22 4-22 38-2 40-8 90-2 16 6 24h12q6-40 10-72 6-30 8-56z";
+
+const FRONT: Part[] = [
+  { m: "neck", d: "M91 52l9 16-4 3-9-13z", mirror: true },
+  { m: "traps", d: "M88 62q-12 4-22 10h24z", mirror: true },
+  { m: "shoulders", d: "M66 72q-17 2-21 20 0 12 6 18 8-14 21-24z", mirror: true },
+  { m: "chest", d: "M73 79q14-5 27-3v36q-14 7-28-2-8-10 1-31z", mirror: true },
+  { m: "biceps", d: "M50 113q-6 16-4 35 6 8 12 0 4-18 0-35z", mirror: true },
+  { m: "forearms", d: "M45 157q-8 24-6 50h10q8-26 7-48z", mirror: true },
+  { m: "abdominals", d: "M99 117H89q-4 34 0 74l10 5z", mirror: true },
+  { m: "abdominals", d: "M86 119q-10 22-6 62l8 6q-4-36-2-68z", mirror: true },
+  { m: "abductors", d: "M76 190q-7 8-6 28l8-14z", mirror: true },
+  { m: "quadriceps", d: "M79 202q-12 40-8 90 10 10 21 0 6-42 4-82z", mirror: true },
+  { m: "adductors", d: "M97 206l3 6v50q-4 8-8 6 5-30 5-62z", mirror: true },
+  { m: "calves", d: "M73 312q-6 28 0 60h8q6-32 3-60z", mirror: true },
 ];
 
-const FRONT: Region[] = [
-  { m: "neck", cx: 60, cy: 34, rx: 6, ry: 5 },
-  ...mirror("shoulders", 37, 49, 9, 8),
-  ...mirror("chest", 50, 57, 10, 8),
-  ...mirror("biceps", 31, 73, 6, 11),
-  ...mirror("forearms", 27, 99, 5, 13),
-  { m: "abdominals", cx: 60, cy: 85, rx: 10, ry: 19 },
-  ...mirror("adductors", 55, 128, 4, 12),
-  ...mirror("quadriceps", 47, 142, 8, 22),
-  ...mirror("calves", 48, 192, 5, 15),
+const BACK: Part[] = [
+  { m: "traps", d: "M100 54L80 69q-8 4-14 5l34 54z", mirror: true },
+  { m: "shoulders", d: "M66 72q-17 2-21 20 0 12 6 18 8-14 21-24z", mirror: true },
+  { m: "triceps", d: "M50 111q-8 18-4 39h12q4-20 0-39z", mirror: true },
+  { m: "forearms", d: "M45 157q-8 24-6 50h10q8-26 7-48z", mirror: true },
+  { m: "lats", d: "M72 92q-6 28 4 68l20 10q-6-40-12-70z", mirror: true },
+  { m: "middle back", d: "M100 96l-14 4q4 24 10 40h4z", mirror: true },
+  { m: "lower back", d: "M100 150l-10 2q-2 18 2 36l8 2z", mirror: true },
+  { m: "glutes", d: "M100 194q-22-4-28 16 2 24 28 26z", mirror: true },
+  { m: "abductors", d: "M72 194q-8 10-4 26l6-10z", mirror: true },
+  { m: "hamstrings", d: "M74 240q-6 30 0 60h20q6-30 4-60z", mirror: true },
+  { m: "calves", d: "M72 310q-8 20-2 46 8 10 16-2 4-24 0-44z", mirror: true },
 ];
 
-const BACK: Region[] = [
-  { m: "traps", cx: 60, cy: 42, rx: 15, ry: 9 },
-  ...mirror("shoulders", 37, 49, 9, 8),
-  ...mirror("triceps", 31, 73, 6, 11),
-  ...mirror("forearms", 27, 99, 5, 13),
-  ...mirror("lats", 47, 71, 9, 14),
-  { m: "middle back", cx: 60, cy: 63, rx: 5, ry: 12 },
-  { m: "lower back", cx: 60, cy: 93, rx: 10, ry: 7 },
-  ...mirror("glutes", 51, 115, 10, 9),
-  ...mirror("abductors", 39, 117, 4, 8),
-  ...mirror("hamstrings", 48, 148, 8, 20),
-  ...mirror("calves", 48, 189, 7, 15),
-];
+const MIRROR = "translate(200 0) scale(-1 1)";
+const OFF = "#343a43";
 
-function Figure({ regions, values, label }: { regions: Region[]; values: Record<string, number>; label: string }) {
+function color(v: number) {
+  if (v <= 0) return { fill: OFF, opacity: 1 };
+  if (v >= 0.99) return { fill: "var(--accent)", opacity: 1 };
+  return { fill: "var(--accent)", opacity: 0.3 + 0.55 * v };
+}
+
+function Figure({ parts, values, label, outline }: { parts: Part[]; values: Record<string, number>; label?: string; outline: boolean }) {
   return (
-    <svg viewBox="0 0 120 225" role="img" aria-label={label} style={{ width: "100%", height: "auto" }}>
-      {/* silhouette */}
-      <g fill="#1d2025" stroke="#2f343b" strokeWidth="1">
-        <circle cx="60" cy="17" r="11" />
-        <path d="M44 40 Q60 34 76 40 L88 44 Q96 50 96 60 L100 112 L92 113 L86 66 L80 66 L80 106 Q80 116 74 120 L72 210 L62 210 L60 128 L58 210 L48 210 L46 120 Q40 116 40 106 L40 66 L34 66 L28 113 L20 112 L24 60 Q24 50 32 44 Z" />
+    <svg viewBox="0 0 200 400" role="img" aria-label={label ?? "Muscle map"} style={{ width: "100%", height: "auto", display: "block" }}>
+      <g fill="#1f2328" stroke={outline ? "#3a404a" : "none"} strokeWidth="1.5">
+        {SILHOUETTE.map((d, i) => (
+          <path key={i} d={d} />
+        ))}
+        <path d={ARM} />
+        <path d={ARM} transform={MIRROR} />
       </g>
-      {regions.map((r, i) => {
-        const v = values[r.m] ?? 0;
+      {parts.map((p, i) => {
+        const c = color(values[p.m] ?? 0);
+        const common = { d: p.d, fill: c.fill, fillOpacity: c.opacity, stroke: "#14161a", strokeWidth: 1.2, strokeLinejoin: "round" as const };
         return (
-          <ellipse
-            key={i}
-            cx={r.cx}
-            cy={r.cy}
-            rx={r.rx}
-            ry={r.ry}
-            fill={v > 0 ? "var(--accent)" : "#2c3037"}
-            fillOpacity={v > 0 ? 0.25 + 0.75 * Math.min(1, v) : 1}
-          >
-            <title>{r.m}</title>
-          </ellipse>
+          <g key={i}>
+            <path {...common}>
+              <title>{muscleLabel(p.m)}</title>
+            </path>
+            {p.mirror && (
+              <path {...common} transform={MIRROR}>
+                <title>{muscleLabel(p.m)}</title>
+              </path>
+            )}
+          </g>
         );
       })}
-      <text x="60" y="222" textAnchor="middle" fontSize="8" fill="var(--muted)">
-        {label}
-      </text>
+      {label && (
+        <text x="100" y="398" textAnchor="middle" fontSize="14" fill="var(--muted)">
+          {label}
+        </text>
+      )}
     </svg>
   );
 }
 
+/** Large front/back map with labels. */
 export function BodyMap({ values }: { values: Record<string, number> }) {
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, maxWidth: 320, margin: "0 auto" }}>
-      <Figure regions={FRONT} values={values} label="Front" />
-      <Figure regions={BACK} values={values} label="Back" />
+    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, maxWidth: 300, margin: "0 auto" }}>
+      <Figure parts={FRONT} values={values} label="Front · أمام" outline />
+      <Figure parts={BACK} values={values} label="Back · خلف" outline />
     </div>
   );
 }
 
-/** Primary muscles at full strength, secondary at half. */
+/** Small front/back map for list rows. Shows only the views that have a highlighted muscle. */
+export function MiniMap({ primary, secondary = [], height = 56 }: { primary: string[]; secondary?: string[]; height?: number }) {
+  const values = musclesToValues(primary, secondary);
+  // Pick views by the main muscles so the highlighted part is what you see.
+  const front = FRONT.some((p) => primary.includes(p.m));
+  const back = BACK.some((p) => primary.includes(p.m));
+  const views = [front && FRONT, back && BACK].filter(Boolean) as Part[][];
+  if (!views.length) views.push(FRONT);
+  return (
+    <div className="mini-map" style={{ height, display: "flex", gap: 2 }} aria-label={`Targets: ${primary.map(muscleLabel).join(", ")}`}>
+      {views.map((parts, i) => (
+        <div key={i} style={{ height, width: height / 2 }}>
+          <Figure parts={parts} values={values} outline={false} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Color key + the named muscles, English and Arabic. */
+export function MuscleKey({ primary, secondary = [] }: { primary: string[]; secondary?: string[] }) {
+  return (
+    <div className="stack" style={{ gap: 8 }}>
+      <div className="muscle-row">
+        <span className="swatch" style={{ background: "var(--accent)" }} />
+        <span className="muted small" style={{ minWidth: 92 }}>
+          Main · رئيسية
+        </span>
+        <span className="row" style={{ flexWrap: "wrap", gap: 6 }}>
+          {primary.map((m) => (
+            <span key={m} className="muscle-chip main">
+              {muscleLabel(m)}
+            </span>
+          ))}
+        </span>
+      </div>
+      {secondary.length > 0 && (
+        <div className="muscle-row">
+          <span className="swatch" style={{ background: "var(--accent)", opacity: 0.5 }} />
+          <span className="muted small" style={{ minWidth: 92 }}>
+            Helper · مساعدة
+          </span>
+          <span className="row" style={{ flexWrap: "wrap", gap: 6 }}>
+            {secondary.map((m) => (
+              <span key={m} className="muscle-chip">
+                {muscleLabel(m)}
+              </span>
+            ))}
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Primary muscles at full strength, secondary lighter. */
 export function musclesToValues(primary: string[], secondary: string[] = []): Record<string, number> {
   const v: Record<string, number> = {};
-  secondary.forEach((m) => (v[m] = 0.35));
+  secondary.forEach((m) => (v[m] = 0.45));
   primary.forEach((m) => (v[m] = 1));
   return v;
 }

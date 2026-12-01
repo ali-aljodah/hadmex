@@ -4,7 +4,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "../db";
 import { TYPE_LABEL, title, useCatalog, youtubeUrl } from "../lib/catalog";
 import { bestsOf, epley, fmtKg, workingSets } from "../lib/calc";
-import { BodyMap, musclesToValues } from "../components/BodyMap";
+import { BodyMap, MuscleKey, musclesToValues } from "../components/BodyMap";
 import { LineChart } from "../components/Charts";
 import { Empty, ExerciseImages, TopBar, fmtDate } from "../components/ui";
 
@@ -65,6 +65,13 @@ export default function ExerciseDetail() {
 
       {tab === "about" ? (
         <div className="stack">
+          <div className="card stack">
+            <div className="section-title" style={{ margin: 0 }}>
+              Muscles worked · العضلات المستهدفة
+            </div>
+            <BodyMap values={musclesToValues(ex.primary, ex.secondary)} />
+            <MuscleKey primary={ex.primary} secondary={ex.secondary} />
+          </div>
           <ExerciseImages ex={ex} />
           <a className="btn block" href={youtubeUrl(ex)} target="_blank" rel="noopener noreferrer">
             ▶ Watch on YouTube
@@ -73,13 +80,6 @@ export default function ExerciseDetail() {
             <span className="badge">{TYPE_LABEL[ex.type]}</span>
             <span className="badge">{title(ex.equipment)}</span>
             {ex.level !== "custom" && <span className="badge">{title(ex.level)}</span>}
-          </div>
-          <div className="card">
-            <BodyMap values={musclesToValues(ex.primary, ex.secondary)} />
-            <p className="small center" style={{ marginBottom: 0 }}>
-              <b>{ex.primary.map(title).join(", ")}</b>
-              {ex.secondary.length > 0 && <span className="muted"> · {ex.secondary.map(title).join(", ")}</span>}
-            </p>
           </div>
           {ex.steps.length > 0 && (
             <div className="card">

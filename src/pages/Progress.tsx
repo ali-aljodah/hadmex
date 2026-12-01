@@ -9,6 +9,7 @@ import { BodyMap } from "../components/BodyMap";
 import { NumInput } from "../components/NumInput";
 import { Empty, TopBar, fmtDate } from "../components/ui";
 import { startOfWeek } from "./Home";
+import { muscleLabel } from "../lib/muscles";
 
 type Tab = "overview" | "muscles" | "body";
 
@@ -181,7 +182,7 @@ function Muscles() {
         {rows.map(([m, v]) => (
           <div key={m} className="stack" style={{ gap: 3 }}>
             <div className="row between small">
-              <span>{title(m)}</span>
+              <span>{muscleLabel(m)}</span>
               <span className="muted">{v} sets</span>
             </div>
             <div className="progress-line">

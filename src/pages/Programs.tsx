@@ -6,6 +6,7 @@ import { useCatalog } from "../lib/catalog";
 import { fmtRest } from "../lib/calc";
 import { getActive, startWorkout } from "../lib/active";
 import { Empty, Sheet, Thumb, TopBar } from "../components/ui";
+import { muscleLabel } from "../lib/muscles";
 
 export function Programs() {
   const programs = useLiveQuery(() => db.programs.toArray(), []);
@@ -212,8 +213,11 @@ export function RoutineEditor() {
             <div key={i} className="card stack">
               <div className="row">
                 <Thumb ex={ex} size={44} />
-                <div className="grow bold bidi ellipsis" dir="auto">
-                  {ex?.name ?? e.exerciseId}
+                <div className="grow">
+                  <div className="bold bidi ellipsis" dir="auto">
+                    {ex?.name ?? e.exerciseId}
+                  </div>
+                  {ex && <div className="target ellipsis">{ex.primary.map(muscleLabel).join(" · ")}</div>}
                 </div>
                 <button className="icon-btn" aria-label="Move up" onClick={() => move(i, -1)}>
                   ↑

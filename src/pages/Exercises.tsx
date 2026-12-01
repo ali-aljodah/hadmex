@@ -5,6 +5,8 @@ import { db, type CustomExercise, type ExerciseType } from "../db";
 import { EQUIPMENT, MUSCLES, TYPE_LABEL, title, useCatalog } from "../lib/catalog";
 import { newLoggedExercise, DEFAULT_REST } from "../lib/active";
 import { Sheet, Thumb, TopBar } from "../components/ui";
+import { MiniMap } from "../components/BodyMap";
+import { muscleLabel } from "../lib/muscles";
 
 /**
  * Exercise library. With ?pick=log or ?pick=routine:<id> it becomes a multi-select picker
@@ -78,7 +80,7 @@ export default function Exercises() {
           </button>
           {MUSCLES.map((m) => (
             <button key={m} className={`chip ${muscle === m ? "on" : ""}`} onClick={() => setMuscle(muscle === m ? "" : m)}>
-              {title(m)}
+              {muscleLabel(m)}
             </button>
           ))}
         </div>
@@ -103,10 +105,10 @@ export default function Exercises() {
                 <div className="bold bidi ellipsis" dir="auto">
                   {e.name}
                 </div>
-                <div className="small muted ellipsis">
-                  {e.primary.map(title).join(", ")} · {title(e.equipment)}
-                </div>
+                <div className="target ellipsis">{e.primary.map(muscleLabel).join(" · ")}</div>
+                <div className="tiny muted ellipsis">{title(e.equipment)}</div>
               </div>
+              <MiniMap primary={e.primary} secondary={e.secondary} height={74} />
               {favSet.has(e.id) && <span aria-label="favorite">★</span>}
               {pick && <span className={`check ${sel ? "on" : ""}`} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center" }}>✓</span>}
             </>
@@ -174,7 +176,7 @@ function CreateExercise({ open, onClose }: { open: boolean; onClose: () => void 
         <select className="input" value={muscle} onChange={(e) => setMuscle(e.target.value)}>
           {MUSCLES.map((m) => (
             <option key={m} value={m}>
-              {title(m)}
+              {muscleLabel(m)}
             </option>
           ))}
         </select>
