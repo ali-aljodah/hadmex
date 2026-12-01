@@ -21,6 +21,9 @@
     "@types/react-dom": "^19.3.0",
     "@vite-pwa/assets-generator": "^2.0.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "js-rich-body-highlighter": "^0.1.1",
+    "svg-path-bbox": "^2.1.0",
+    "svgpath": "^2.6.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.0",
     "vite-plugin-pwa": "^2.0.0"

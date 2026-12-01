@@ -9,7 +9,7 @@ import { NumInput } from "../components/NumInput";
 import { Empty, Sheet, Thumb } from "../components/ui";
 import { REST_OPTIONS } from "./Programs";
 import { MiniMap } from "../components/BodyMap";
-import { muscleLabel } from "../lib/muscles";
+import { fineLabel, targetsOf } from "../lib/anatomy";
 
 const KIND_NEXT: Record<SetKind, SetKind> = { N: "W", W: "F", F: "D", D: "N" };
 const KIND_NAME: Record<SetKind, string> = { N: "Normal", W: "Warm-up", F: "Failure", D: "Drop set" };
@@ -296,10 +296,10 @@ function ExerciseBlock({
           <div className="bold bidi ellipsis" dir="auto">
             {ex?.name ?? e.exerciseId}
           </div>
-          {ex && <div className="target ellipsis">{ex.primary.map(muscleLabel).join(" · ")}</div>}
+          {ex && <div className="target ellipsis">{targetsOf(ex).primary.map(fineLabel).join(" · ")}</div>}
           <div className="tiny muted">Rest {fmtRest(e.restSeconds)}</div>
         </div>
-        {ex && <MiniMap primary={ex.primary} secondary={ex.secondary} height={64} />}
+        {ex && <MiniMap targets={targetsOf(ex)} height={64} />}
         <button className="icon-btn" aria-label="Note" onClick={() => setShowNote(!showNote)}>
           ✎
         </button>

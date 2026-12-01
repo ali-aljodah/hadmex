@@ -13,6 +13,8 @@ export interface CatalogExercise {
   primary: string[];
   secondary: string[];
   level: string;
+  /** push / pull / static, from the dataset (helps pick front vs rear delts). */
+  force?: string | null;
   category: string;
   /** Number of images in the free-exercise-db folder (0.jpg, 1.jpg, ...). */
   images: number;

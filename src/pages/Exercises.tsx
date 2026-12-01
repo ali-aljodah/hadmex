@@ -7,6 +7,7 @@ import { newLoggedExercise, DEFAULT_REST } from "../lib/active";
 import { Sheet, Thumb, TopBar } from "../components/ui";
 import { MiniMap } from "../components/BodyMap";
 import { muscleLabel } from "../lib/muscles";
+import { fineLabel, targetsOf } from "../lib/anatomy";
 
 /**
  * Exercise library. With ?pick=log or ?pick=routine:<id> it becomes a multi-select picker
@@ -105,10 +106,10 @@ export default function Exercises() {
                 <div className="bold bidi ellipsis" dir="auto">
                   {e.name}
                 </div>
-                <div className="target ellipsis">{e.primary.map(muscleLabel).join(" · ")}</div>
+                <div className="target ellipsis">{targetsOf(e).primary.map(fineLabel).join(" · ")}</div>
                 <div className="tiny muted ellipsis">{title(e.equipment)}</div>
               </div>
-              <MiniMap primary={e.primary} secondary={e.secondary} height={74} />
+              <MiniMap targets={targetsOf(e)} height={74} />
               {favSet.has(e.id) && <span aria-label="favorite">★</span>}
               {pick && <span className={`check ${sel ? "on" : ""}`} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center" }}>✓</span>}
             </>

@@ -26,6 +26,7 @@ const out = raw.map((e) => ({
   primary: e.primaryMuscles,
   secondary: e.secondaryMuscles,
   level: e.level,
+  force: e.force ?? null,
   category: e.category,
   images: e.images.length,
   steps: e.instructions,

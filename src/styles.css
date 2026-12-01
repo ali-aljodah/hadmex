@@ -142,7 +142,11 @@ textarea.input { min-height: 72px; resize: vertical; }
 .swatch { width: 12px; height: 12px; border-radius: 4px; margin-top: 4px; flex: none; }
 .muscle-chip { font-size: 13px; padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(255, 106, 43, 0.45); color: #ffc2a6; }
 .muscle-chip.main { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
-.mini-map { flex: none; background: var(--surface-2); border-radius: 10px; padding: 3px 4px; box-sizing: content-box; }
+.anat-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: linear-gradient(180deg, #f7f7f8, #e9eaee); border-radius: 12px; padding: 10px 6px 6px; }
+.anat-caption { text-align: center; font-size: 12px; color: #6b7280; margin-top: 2px; }
+.anat-mini { flex: none; display: flex; gap: 0; background: linear-gradient(180deg, #f7f7f8, #e6e7eb); border-radius: 10px; padding: 2px 3px; box-sizing: content-box; }
+.muscle-line { background: var(--surface-2); border-radius: 10px; padding: 8px 10px; border-inline-start: 3px solid rgba(255, 59, 31, 0.45); }
+.muscle-line.main { border-inline-start-color: #ff3b1f; }
 .target { font-size: 12px; color: #ffb48f; }
 
 .toast { position: fixed; left: 50%; top: calc(var(--safe-t) + 14px); transform: translateX(-50%); z-index: 60; background: var(--surface-2); border: 1px solid var(--line); padding: 10px 16px; border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,0.4); }

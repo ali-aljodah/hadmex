@@ -6,7 +6,7 @@ import { useCatalog } from "../lib/catalog";
 import { fmtRest } from "../lib/calc";
 import { getActive, startWorkout } from "../lib/active";
 import { Empty, Sheet, Thumb, TopBar } from "../components/ui";
-import { muscleLabel } from "../lib/muscles";
+import { fineLabel, targetsOf } from "../lib/anatomy";
 
 export function Programs() {
   const programs = useLiveQuery(() => db.programs.toArray(), []);
@@ -217,7 +217,7 @@ export function RoutineEditor() {
                   <div className="bold bidi ellipsis" dir="auto">
                     {ex?.name ?? e.exerciseId}
                   </div>
-                  {ex && <div className="target ellipsis">{ex.primary.map(muscleLabel).join(" · ")}</div>}
+                  {ex && <div className="target ellipsis">{targetsOf(ex).primary.map(fineLabel).join(" · ")}</div>}
                 </div>
                 <button className="icon-btn" aria-label="Move up" onClick={() => move(i, -1)}>
                   ↑

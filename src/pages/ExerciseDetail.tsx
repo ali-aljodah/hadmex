@@ -4,7 +4,8 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "../db";
 import { TYPE_LABEL, title, useCatalog, youtubeUrl } from "../lib/catalog";
 import { bestsOf, epley, fmtKg, workingSets } from "../lib/calc";
-import { BodyMap, MuscleKey, musclesToValues } from "../components/BodyMap";
+import { BodyMap, MuscleKey, targetsToValues } from "../components/BodyMap";
+import { targetsOf } from "../lib/anatomy";
 import { LineChart } from "../components/Charts";
 import { Empty, ExerciseImages, TopBar, fmtDate } from "../components/ui";
 
@@ -69,8 +70,8 @@ export default function ExerciseDetail() {
             <div className="section-title" style={{ margin: 0 }}>
               Muscles worked · العضلات المستهدفة
             </div>
-            <BodyMap values={musclesToValues(ex.primary, ex.secondary)} />
-            <MuscleKey primary={ex.primary} secondary={ex.secondary} />
+            <BodyMap values={targetsToValues(targetsOf(ex))} />
+            <MuscleKey targets={targetsOf(ex)} />
           </div>
           <ExerciseImages ex={ex} />
           <a className="btn block" href={youtubeUrl(ex)} target="_blank" rel="noopener noreferrer">

@@ -20,7 +20,7 @@ import {
 } from "../lib/calc";
 import { getActive, repeatWorkout } from "../lib/active";
 import { BodyMap, MiniMap } from "../components/BodyMap";
-import { muscleLabel } from "../lib/muscles";
+import { fineLabel, targetsOf, type Fine } from "../lib/anatomy";
 import { Empty, Thumb, TopBar, fmtDate } from "../components/ui";
 
 export default function WorkoutDetail() {
@@ -43,8 +43,10 @@ export default function WorkoutDetail() {
         const ex = byId.get(e.exerciseId);
         for (const s of workingSets(e)) {
           if (s.reps) buckets[repBucket(s.reps)]++;
-          ex?.primary.forEach((m) => (muscles[m] = (muscles[m] ?? 0) + 1));
-          ex?.secondary.forEach((m) => (muscles[m] = (muscles[m] ?? 0) + 0.5));
+          if (!ex) continue;
+          const t = targetsOf(ex);
+          t.primary.forEach((m) => (muscles[m] = (muscles[m] ?? 0) + 1));
+          t.secondary.forEach((m) => (muscles[m] = (muscles[m] ?? 0) + 0.5));
         }
       }
     }
@@ -105,10 +107,10 @@ export default function WorkoutDetail() {
                   <div className="bold bidi ellipsis" dir="auto">
                     {ex?.name ?? e.exerciseId}
                   </div>
-                  {ex && <div className="target ellipsis">{ex.primary.map(muscleLabel).join(" · ")}</div>}
+                  {ex && <div className="target ellipsis">{targetsOf(ex).primary.map(fineLabel).join(" · ")}</div>}
                   <div className="tiny muted">Rest {fmtRest(e.restSeconds)}</div>
                 </div>
-                {ex && <MiniMap primary={ex.primary} secondary={ex.secondary} height={64} />}
+                {ex && <MiniMap targets={targetsOf(ex)} height={64} />}
               </Link>
               {e.note && (
                 <div className="small bidi muted" dir="auto">
@@ -169,7 +171,7 @@ export default function WorkoutDetail() {
         {muscleRows.map(([m, v]) => (
           <div key={m} className="stack" style={{ gap: 3 }}>
             <div className="row between small">
-              <span>{muscleLabel(m)}</span>
+              <span>{fineLabel(m as Fine)}</span>
               <span className="muted">{Math.round((100 * v) / totalMuscle)}%</span>
             </div>
             <div className="progress-line">

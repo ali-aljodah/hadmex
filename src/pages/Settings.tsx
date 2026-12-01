@@ -80,6 +80,13 @@ export default function Settings() {
           </a>{" "}
           (public domain).
         </div>
+        <div className="muted">
+          Anatomy illustrations and muscle shapes:{" "}
+          <a href="https://github.com/crmapache/js-rich-body-highlighter" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>
+            js-rich-body-highlighter
+          </a>{" "}
+          (MIT).
+        </div>
         <div className="muted">Estimated 1RM uses the Epley formula: weight × (1 + reps ÷ 30).</div>
       </div>
       <Toast text={toast} onDone={() => setToast(null)} />

@@ -9,7 +9,7 @@ import { BodyMap } from "../components/BodyMap";
 import { NumInput } from "../components/NumInput";
 import { Empty, TopBar, fmtDate } from "../components/ui";
 import { startOfWeek } from "./Home";
-import { muscleLabel } from "../lib/muscles";
+import { fineLabel, targetsOf, type Fine } from "../lib/anatomy";
 
 type Tab = "overview" | "muscles" | "body";
 
@@ -160,7 +160,7 @@ function Muscles() {
       for (const e of w.exercises) {
         const ex = byId.get(e.exerciseId);
         const n = workingSets(e).length;
-        ex?.primary.forEach((x) => (m[x] = (m[x] ?? 0) + n));
+        if (ex) targetsOf(ex).primary.forEach((x) => (m[x] = (m[x] ?? 0) + n));
       }
     }
     return m;
@@ -182,7 +182,7 @@ function Muscles() {
         {rows.map(([m, v]) => (
           <div key={m} className="stack" style={{ gap: 3 }}>
             <div className="row between small">
-              <span>{muscleLabel(m)}</span>
+              <span>{fineLabel(m as Fine)}</span>
               <span className="muted">{v} sets</span>
             </div>
             <div className="progress-line">
