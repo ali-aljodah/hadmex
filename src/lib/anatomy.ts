@@ -1,4 +1,6 @@
 import type { CatalogExercise } from "../db";
+import wgerData from "../data/wger-muscles.json";
+import { manualTargets } from "../data/manual-targets";
 
 /** Fine-grained muscles shown on the anatomy map. */
 export type Fine =
@@ -147,19 +149,40 @@ function extras(name: string, t: Targets): void {
 }
 
 const cache = new Map<string, Targets>();
+const WGER = wgerData as Record<string, { p: string[]; s: string[] }>;
+const MANUAL = manualTargets as Record<string, Targets>;
 
-/** Precise main and helper muscles for an exercise. */
+/**
+ * Broad muscles after cross-checking with wger's open data (when it has the exercise).
+ * wger may promote a helper to a main muscle and add helpers, but it can't introduce an
+ * unrelated main muscle, so a loose name match can't make things wrong.
+ */
+function broadMuscles(ex: CatalogExercise): { p: string[]; s: string[] } {
+  const w = WGER[ex.id];
+  if (!w) return { p: ex.primary, s: ex.secondary };
+  const known = new Set([...ex.primary, ...ex.secondary]);
+  const p = [...new Set([...ex.primary, ...w.p.filter((m) => known.has(m))])];
+  const s = [...new Set([...ex.secondary, ...w.s, ...w.p.filter((m) => !known.has(m))])].filter((m) => !p.includes(m));
+  return { p, s };
+}
+
+/** Precise main and helper muscles for an exercise. Hand-reviewed entries win. */
 export function targetsOf(ex: CatalogExercise): Targets {
   const hit = cache.get(ex.id);
   if (hit) return hit;
+  if (MANUAL[ex.id]) {
+    cache.set(ex.id, MANUAL[ex.id]);
+    return MANUAL[ex.id];
+  }
   const name = ex.name;
   const primary: Fine[] = [];
   const secondary: Fine[] = [];
   const push = (list: Fine[], f: Fine) => {
     if (!primary.includes(f) && !secondary.includes(f)) list.push(f);
   };
-  ex.primary.forEach((m) => expand(m, name, "primary", ex).forEach((f) => push(primary, f)));
-  ex.secondary.forEach((m) => expand(m, name, "secondary", ex).forEach((f) => push(secondary, f)));
+  const b = ex.custom ? { p: ex.primary, s: ex.secondary } : broadMuscles(ex);
+  b.p.forEach((m) => expand(m, name, "primary", ex).forEach((f) => push(primary, f)));
+  b.s.forEach((m) => expand(m, name, "secondary", ex).forEach((f) => push(secondary, f)));
   const t = { primary, secondary };
   if (!ex.custom) extras(name, t);
   cache.set(ex.id, t);

@@ -87,6 +87,13 @@ export default function Settings() {
           </a>{" "}
           (MIT).
         </div>
+        <div className="muted">
+          Muscle cross-check data:{" "}
+          <a href="https://wger.de" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>
+            wger
+          </a>{" "}
+          exercise database (CC-BY-SA 3.0/4.0 and CC0, by wger contributors).
+        </div>
         <div className="muted">Estimated 1RM uses the Epley formula: weight × (1 + reps ÷ 30).</div>
       </div>
       <Toast text={toast} onDone={() => setToast(null)} />
