@@ -7,6 +7,7 @@ import { fmtRest } from "../lib/calc";
 import { getActive, startWorkout } from "../lib/active";
 import { Empty, Sheet, Thumb, TopBar } from "../components/ui";
 import { fineLabel, targetsOf } from "../lib/anatomy";
+import { NumInput, toEnglishDigits } from "../components/NumInput";
 
 export function Programs() {
   const programs = useLiveQuery(() => db.programs.toArray(), []);
@@ -64,7 +65,7 @@ export function Programs() {
       </div>
       <Sheet open={open} onClose={() => setOpen(false)} title="New program">
         <div className="stack">
-          <input className="input bidi" dir="auto" autoFocus placeholder="e.g. 5 DAY SPLIT" value={name} onChange={(e) => setName(e.target.value)} />
+          <input className="input bidi" dir="auto" autoFocus placeholder="e.g. 5 DAY SPLIT" value={name} onChange={(e) => setName(toEnglishDigits(e.target.value))} />
           <button className="btn primary block" disabled={!name.trim()} onClick={create}>
             Create
           </button>
@@ -153,7 +154,7 @@ export function ProgramDetail() {
       </div>
       <Sheet open={edit} onClose={() => setEdit(false)} title="Edit program">
         <div className="stack">
-          <input className="input bidi" dir="auto" value={name} onChange={(e) => setName(e.target.value)} />
+          <input className="input bidi" dir="auto" value={name} onChange={(e) => setName(toEnglishDigits(e.target.value))} />
           <button
             className="btn primary block"
             disabled={!name.trim()}
@@ -232,11 +233,11 @@ export function RoutineEditor() {
               <div className="row">
                 <label className="grow small muted">
                   Sets
-                  <input className="input" type="number" inputMode="numeric" min={1} value={e.sets} onChange={(v) => setEx(i, { sets: Math.max(1, Number(v.target.value) || 1) })} />
+                  <NumInput label="Sets" decimal={false} value={e.sets} onChange={(n) => setEx(i, { sets: Math.max(1, Math.round(n ?? 1)) })} />
                 </label>
                 <label className="grow small muted">
                   Reps
-                  <input className="input" type="number" inputMode="numeric" min={0} value={e.reps ?? ""} onChange={(v) => setEx(i, { reps: v.target.value ? Number(v.target.value) : undefined })} />
+                  <NumInput label="Reps" decimal={false} value={e.reps} onChange={(n) => setEx(i, { reps: n == null ? undefined : Math.round(n) })} />
                 </label>
                 <label className="grow small muted">
                   Rest
@@ -273,8 +274,9 @@ function DraftText({ value, onCommit, label }: { value: string; onCommit: (v: st
       aria-label={label}
       value={text}
       onChange={(e) => {
-        setText(e.target.value);
-        onCommit(e.target.value);
+        const v = toEnglishDigits(e.target.value);
+        setText(v);
+        onCommit(v);
       }}
     />
   );

@@ -6,6 +6,7 @@ import { EQUIPMENT, MUSCLES, TYPE_LABEL, title, useCatalog } from "../lib/catalo
 import { newLoggedExercise, DEFAULT_REST } from "../lib/active";
 import { Sheet, Thumb, TopBar } from "../components/ui";
 import { MiniMap } from "../components/BodyMap";
+import { toEnglishDigits } from "../components/NumInput";
 import { muscleLabel } from "../lib/muscles";
 import { FINE_INFO, FINE_ORDER, fineLabel, targetsOf, type Fine } from "../lib/anatomy";
 import { equipmentLabel } from "../lib/alternatives";
@@ -76,7 +77,7 @@ export default function Exercises() {
         }
       />
       <div className="search stack">
-        <input className="input bidi" dir="auto" placeholder="Search by name, muscle or equipment" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input className="input bidi" dir="auto" placeholder="Search by name, muscle or equipment" value={q} onChange={(e) => setQ(toEnglishDigits(e.target.value))} />
         <div className="filter-label">Muscle</div>
         <div className="chips">
           <button className={`chip ${onlyFav ? "on" : ""}`} onClick={() => setOnlyFav(!onlyFav)}>
@@ -191,7 +192,7 @@ function CreateExercise({ open, onClose }: { open: boolean; onClose: () => void 
   return (
     <Sheet open={open} onClose={onClose} title="New exercise">
       <div className="stack">
-        <input className="input bidi" dir="auto" placeholder="Exercise name" value={name} onChange={(e) => setName(e.target.value)} />
+        <input className="input bidi" dir="auto" placeholder="Exercise name" value={name} onChange={(e) => setName(toEnglishDigits(e.target.value))} />
         <select className="input" value={muscle} onChange={(e) => setMuscle(e.target.value)}>
           {MUSCLES.map((m) => (
             <option key={m} value={m}>

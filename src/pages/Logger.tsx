@@ -5,7 +5,7 @@ import { db, type ActiveWorkout, type CatalogExercise, type LoggedExercise, type
 import { useCatalog } from "../lib/catalog";
 import { discardActive, finishActive } from "../lib/active";
 import { fmtClock, fmtKg, fmtRest, workingSets, workoutVolume } from "../lib/calc";
-import { NumInput } from "../components/NumInput";
+import { NumInput, toEnglishDigits } from "../components/NumInput";
 import { Empty, Sheet, Thumb } from "../components/ui";
 import { REST_OPTIONS } from "./Programs";
 import { MiniMap } from "../components/BodyMap";
@@ -126,7 +126,7 @@ export default function Logger() {
           dir="auto"
           style={{ fontSize: 18 }}
           value={draft.title}
-          onChange={(e) => commit({ ...draft, title: e.target.value })}
+          onChange={(e) => commit({ ...draft, title: toEnglishDigits(e.target.value) })}
           aria-label="Workout name"
         />
         <button className="btn primary" onClick={() => setFinishing(true)}>
@@ -344,7 +344,7 @@ function ExerciseBlock({
         </button>
       </div>
       {showNote && (
-        <textarea className="input bidi" dir="auto" placeholder="Note" value={e.note ?? ""} onChange={(v) => onNote(v.target.value)} />
+        <textarea className="input bidi" dir="auto" placeholder="Note" value={e.note ?? ""} onChange={(v) => onNote(toEnglishDigits(v.target.value))} />
       )}
       <div className="set-grid head">
         <span className="center">Set</span>

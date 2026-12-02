@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react";
 
+/** Arabic-Indic (٠-٩) and Persian (۰-۹) digits → English digits; everything else unchanged. */
+export function toEnglishDigits(s: string): string {
+  return s.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660)).replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
+}
+
 /** Arabic-Indic (٠-٩) and Persian (۰-۹) digits → ASCII, Arabic decimal comma → dot. */
 export function normalizeDigits(s: string): string {
   return s
@@ -42,7 +47,8 @@ export function NumInput({
       onFocus={(e) => e.target.select()}
       onBlur={() => setText(value == null ? "" : String(value))}
       onChange={(e) => {
-        const raw = e.target.value;
+        // Show Arabic digits as English digits right away.
+        const raw = normalizeDigits(e.target.value);
         setText(raw);
         const norm = normalizeDigits(raw).trim();
         if (norm === "") onChange(undefined);
