@@ -74,6 +74,12 @@ export const manualTargets: Record<string, Targets> = {
   ...same(["Ab_Crunch_Machine", "Cable_Crunch", "Standing_Rope_Crunch", "Crunches"], T(["abs"], ["obliques"])),
   Plank: T(["abs"], ["obliques", "delt_front"]),
 
+  // HADMEX extras (exercises the open dataset lacked)
+  "hx-Barbell_Sumo_Squat": T(["glutes", "adductors", "quads"], ["hamstrings", "lower_back", "abs"]),
+  "hx-Tibialis_Raise": T(["tibialis"]),
+  "hx-Cable_One_Arm_Serratus_Punch": T(["serratus"], ["delt_front", "obliques"]),
+  "hx-Seated_Leg_Raise_Crunch_Machine": T(["abs"], ["obliques"]),
+
   // Conditioning
   Battling_Ropes: T(["delt_front"], ["delt_side", "forearms", "abs"]),
 };

@@ -24,7 +24,9 @@ export type Fine =
   | "adductors"
   | "quads"
   | "hamstrings"
-  | "calves";
+  | "calves"
+  | "tibialis"
+  | "serratus";
 
 export const FINE_INFO: Record<Fine, { en: string; latin: string; ar: string }> = {
   neck: { en: "Neck", latin: "Sternocleidomastoid", ar: "الرقبة" },
@@ -48,6 +50,8 @@ export const FINE_INFO: Record<Fine, { en: string; latin: string; ar: string }> 
   quads: { en: "Quads", latin: "Quadriceps Femoris", ar: "الفخذ الأمامي" },
   hamstrings: { en: "Hamstrings", latin: "Biceps Femoris & Semitendinosus", ar: "الفخذ الخلفي" },
   calves: { en: "Calves", latin: "Gastrocnemius & Soleus", ar: "السمانة" },
+  tibialis: { en: "Shins", latin: "Tibialis Anterior", ar: "عضلة الساق الأمامية" },
+  serratus: { en: "Serratus", latin: "Serratus Anterior", ar: "العضلة المنشارية" },
 };
 
 /** Draw order for the map: front-to-back so nothing hides another muscle. */

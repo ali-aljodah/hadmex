@@ -81,6 +81,8 @@ const regions = {
   quads: [{ mask: "quadriceps" }],
   hamstrings: [{ mask: "hamstrings" }],
   calves: [{ mask: "calves" }, { mask: "calves_back" }],
+  tibialis: [{ mask: "calves" }],
+  serratus: [{ mask: "obliques", clip: band("obliques", 0, 0.32) }],
 };
 
 const maskOut = Object.fromEntries(Object.entries(masks).map(([id, m]) => [id, { view: m.view, d: m.d }]));

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db, type CatalogExercise } from "../db";
 import { EXERCISE_IMAGE_BASE } from "../data/source";
+import { EXTRA_EXERCISES } from "../data/extra-exercises";
 
 let cache: CatalogExercise[] | null = null;
 let loading: Promise<CatalogExercise[]> | null = null;
@@ -9,7 +10,7 @@ let loading: Promise<CatalogExercise[]> | null = null;
 function loadBuiltIn(): Promise<CatalogExercise[]> {
   if (cache) return Promise.resolve(cache);
   loading ??= import("../data/exercises.json").then((m) => {
-    cache = m.default as CatalogExercise[];
+    cache = [...EXTRA_EXERCISES, ...(m.default as CatalogExercise[])].sort((a, b) => a.name.localeCompare(b.name));
     return cache;
   });
   return loading;
@@ -30,7 +31,7 @@ export function useCatalog() {
 }
 
 export function imageUrl(ex: CatalogExercise, index = 0): string | null {
-  if (ex.custom || ex.images <= index) return null;
+  if (ex.custom || ex.id.startsWith("hx-") || ex.images <= index) return null;
   return `${EXERCISE_IMAGE_BASE}${ex.id}/${index}.jpg`;
 }
 
