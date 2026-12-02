@@ -1,6 +1,6 @@
 # HADMEX
 
-A personal workout tracker that installs on your phone (PWA). English interface with full Arabic text support.
+A personal workout tracker that installs on your phone (PWA). English interface.
 
 - Exercise library (870+ exercises) with photos, muscle map, instructions and a YouTube search link
 - Programs and routines with sets, reps and rest times

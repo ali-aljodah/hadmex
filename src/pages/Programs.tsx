@@ -64,7 +64,7 @@ export function Programs() {
       </div>
       <Sheet open={open} onClose={() => setOpen(false)} title="New program">
         <div className="stack">
-          <input className="input bidi" dir="auto" autoFocus placeholder="e.g. 5 DAY SPLIT / برنامج التضخيم" value={name} onChange={(e) => setName(e.target.value)} />
+          <input className="input bidi" dir="auto" autoFocus placeholder="e.g. 5 DAY SPLIT" value={name} onChange={(e) => setName(e.target.value)} />
           <button className="btn primary block" disabled={!name.trim()} onClick={create}>
             Create
           </button>

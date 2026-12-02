@@ -29,11 +29,11 @@ export function Alternatives({ ex, onPick, initialEquipment = "" }: { ex: Catalo
   return (
     <div className="stack">
       <div className="small muted">
-        Same main muscle · نفس العضلة: <b style={{ color: "#ffb48f" }}>{main.map((f) => FINE_INFO[f].en).join(", ")}</b>
+        Same main muscle: <b style={{ color: "#ffb48f" }}>{main.map((f) => FINE_INFO[f].en).join(", ")}</b>
       </div>
       <div className="chips">
         <button className={`chip ${equip === "" ? "on" : ""}`} onClick={() => setEquip("")}>
-          All · الكل ({all.length})
+          All ({all.length})
         </button>
         {counts.map(([e, n]) => (
           <button key={e} className={`chip ${equip === e ? "on" : ""}`} onClick={() => setEquip(equip === e ? "" : e)}>

@@ -28,30 +28,30 @@ export type Fine =
   | "tibialis"
   | "serratus";
 
-export const FINE_INFO: Record<Fine, { en: string; latin: string; ar: string }> = {
-  neck: { en: "Neck", latin: "Sternocleidomastoid", ar: "الرقبة" },
-  traps: { en: "Traps", latin: "Upper Trapezius", ar: "الترابيس" },
-  delt_front: { en: "Front Delts", latin: "Anterior Deltoid", ar: "الكتف الأمامي" },
-  delt_side: { en: "Side Delts", latin: "Lateral Deltoid", ar: "الكتف الجانبي" },
-  delt_rear: { en: "Rear Delts", latin: "Posterior Deltoid", ar: "الكتف الخلفي" },
-  chest_upper: { en: "Upper Chest", latin: "Pectoralis Major, Clavicular Head", ar: "الصدر العلوي" },
-  chest: { en: "Chest", latin: "Pectoralis Major, Sternal Head", ar: "الصدر (الأوسط والسفلي)" },
-  biceps: { en: "Biceps", latin: "Biceps Brachii", ar: "البايسبس" },
-  triceps: { en: "Triceps", latin: "Triceps Brachii", ar: "الترايسبس" },
-  forearms: { en: "Forearms", latin: "Wrist Flexors & Extensors", ar: "الساعد" },
-  abs: { en: "Abs", latin: "Rectus Abdominis", ar: "عضلات البطن" },
-  obliques: { en: "Obliques", latin: "External Obliques", ar: "الخواصر" },
-  upper_back: { en: "Upper Back", latin: "Rhomboids & Middle Trapezius", ar: "منتصف الظهر" },
-  lats: { en: "Lats", latin: "Latissimus Dorsi", ar: "المجنص (الظهر العريض)" },
-  lower_back: { en: "Lower Back", latin: "Erector Spinae", ar: "أسفل الظهر" },
-  glutes: { en: "Glutes", latin: "Gluteus Maximus", ar: "المؤخرة" },
-  abductors: { en: "Hip Abductors", latin: "Gluteus Medius", ar: "الفخذ الخارجي" },
-  adductors: { en: "Adductors", latin: "Adductor Magnus & Longus", ar: "الفخذ الداخلي" },
-  quads: { en: "Quads", latin: "Quadriceps Femoris", ar: "الفخذ الأمامي" },
-  hamstrings: { en: "Hamstrings", latin: "Biceps Femoris & Semitendinosus", ar: "الفخذ الخلفي" },
-  calves: { en: "Calves", latin: "Gastrocnemius & Soleus", ar: "السمانة" },
-  tibialis: { en: "Shins", latin: "Tibialis Anterior", ar: "عضلة الساق الأمامية" },
-  serratus: { en: "Serratus", latin: "Serratus Anterior", ar: "العضلة المنشارية" },
+export const FINE_INFO: Record<Fine, { en: string; latin: string }> = {
+  neck: { en: "Neck", latin: "Sternocleidomastoid" },
+  traps: { en: "Traps", latin: "Upper Trapezius" },
+  delt_front: { en: "Front Delts", latin: "Anterior Deltoid" },
+  delt_side: { en: "Side Delts", latin: "Lateral Deltoid" },
+  delt_rear: { en: "Rear Delts", latin: "Posterior Deltoid" },
+  chest_upper: { en: "Upper Chest", latin: "Pectoralis Major, Clavicular Head" },
+  chest: { en: "Chest", latin: "Pectoralis Major, Sternal Head" },
+  biceps: { en: "Biceps", latin: "Biceps Brachii" },
+  triceps: { en: "Triceps", latin: "Triceps Brachii" },
+  forearms: { en: "Forearms", latin: "Wrist Flexors & Extensors" },
+  abs: { en: "Abs", latin: "Rectus Abdominis" },
+  obliques: { en: "Obliques", latin: "External Obliques" },
+  upper_back: { en: "Upper Back", latin: "Rhomboids & Middle Trapezius" },
+  lats: { en: "Lats", latin: "Latissimus Dorsi" },
+  lower_back: { en: "Lower Back", latin: "Erector Spinae" },
+  glutes: { en: "Glutes", latin: "Gluteus Maximus" },
+  abductors: { en: "Hip Abductors", latin: "Gluteus Medius" },
+  adductors: { en: "Adductors", latin: "Adductor Magnus & Longus" },
+  quads: { en: "Quads", latin: "Quadriceps Femoris" },
+  hamstrings: { en: "Hamstrings", latin: "Biceps Femoris & Semitendinosus" },
+  calves: { en: "Calves", latin: "Gastrocnemius & Soleus" },
+  tibialis: { en: "Shins", latin: "Tibialis Anterior" },
+  serratus: { en: "Serratus", latin: "Serratus Anterior" },
 };
 
 /** Draw order for the map: front-to-back so nothing hides another muscle. */
@@ -195,5 +195,5 @@ export function targetsOf(ex: CatalogExercise): Targets {
 
 export function fineLabel(f: Fine): string {
   const i = FINE_INFO[f];
-  return `${i.en} · ${i.ar}`;
+  return i.en;
 }

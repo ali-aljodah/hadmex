@@ -43,7 +43,7 @@ function Figure({ view, values, label }: { view: View; values: Partial<Record<Fi
                   clipPath={clipId ? `url(#${clipId})` : undefined}
                   style={{ mixBlendMode: "multiply", opacity: 0.25 + 0.7 * v }}
                 >
-                  <title>{`${FINE_INFO[f].en} (${FINE_INFO[f].latin}) · ${FINE_INFO[f].ar}`}</title>
+                  <title>{`${FINE_INFO[f].en} (${FINE_INFO[f].latin})`}</title>
                 </path>
               </g>
             );
@@ -66,8 +66,8 @@ export function targetsToValues(t: Targets): Partial<Record<Fine, number>> {
 export function BodyMap({ values }: { values: Partial<Record<Fine, number>> }) {
   return (
     <div className="anat-panel">
-      <Figure view="front" values={values} label="Front · أمام" />
-      <Figure view="back" values={values} label="Back · خلف" />
+      <Figure view="front" values={values} label="Front" />
+      <Figure view="back" values={values} label="Back" />
     </div>
   );
 }
@@ -105,12 +105,7 @@ export function MuscleKey({ targets }: { targets: Targets }) {
         </div>
         {list.map((f) => (
           <div key={f} className={`muscle-line ${main ? "main" : ""}`}>
-            <div className="row between" style={{ gap: 8 }}>
-              <b>{FINE_INFO[f].en}</b>
-              <span className="bidi" dir="rtl">
-                {FINE_INFO[f].ar}
-              </span>
-            </div>
+            <b>{FINE_INFO[f].en}</b>
             <div className="tiny muted">{FINE_INFO[f].latin}</div>
           </div>
         ))}
@@ -118,8 +113,8 @@ export function MuscleKey({ targets }: { targets: Targets }) {
     );
   return (
     <div className="stack">
-      {row("Primary muscles · العضلات الرئيسية", targets.primary, true)}
-      {row("Secondary muscles · العضلات الثانوية", targets.secondary, false)}
+      {row("Primary muscles", targets.primary, true)}
+      {row("Secondary muscles", targets.secondary, false)}
     </div>
   );
 }

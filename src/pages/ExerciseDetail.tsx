@@ -78,12 +78,12 @@ export default function ExerciseDetail() {
         <div className="stack">
           <div className="card stack">
             <div className="section-title" style={{ margin: 0 }}>
-              Muscles worked · العضلات المستهدفة
+              Muscles worked
             </div>
             <BodyMap values={targetsToValues(targetsOf(ex))} />
             <MuscleKey targets={targetsOf(ex)} />
             <button className="btn block" onClick={() => setTab("alt")}>
-              ⇄ Same muscle, other equipment · بدائل (جهاز، كيبل، دمبل…)
+              ⇄ Same muscle, other equipment
             </button>
           </div>
           <ExerciseImages ex={ex} />

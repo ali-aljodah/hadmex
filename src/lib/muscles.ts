@@ -1,35 +1,11 @@
-/** English + Arabic names for the dataset's muscle groups. */
-export const MUSCLE_AR: Record<string, string> = {
-  neck: "الرقبة",
-  traps: "الترابيس",
-  shoulders: "الأكتاف",
-  chest: "الصدر",
-  biceps: "البايسبس",
-  triceps: "الترايسبس",
-  forearms: "الساعد",
-  lats: "المجنص (الظهر العريض)",
-  "middle back": "منتصف الظهر",
-  "lower back": "أسفل الظهر",
-  abdominals: "البطن",
-  glutes: "المؤخرة",
-  abductors: "الفخذ الخارجي",
-  adductors: "الفخذ الداخلي",
-  quadriceps: "الفخذ الأمامي",
-  hamstrings: "الفخذ الخلفي",
-  calves: "السمانة",
-};
-
+/** Display names for the dataset's broad muscle groups. */
 const cap = (s: string) => s.replace(/\b\w/g, (c) => c.toUpperCase());
 
 export function muscleEn(m: string): string {
   return cap(m);
 }
 
-export function muscleAr(m: string): string {
-  return MUSCLE_AR[m] ?? m;
-}
-
-/** "Chest · الصدر" */
+/** "Middle Back" */
 export function muscleLabel(m: string): string {
-  return MUSCLE_AR[m] ? `${cap(m)} · ${MUSCLE_AR[m]}` : cap(m);
+  return cap(m);
 }

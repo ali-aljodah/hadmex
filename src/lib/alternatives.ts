@@ -1,26 +1,11 @@
 import type { CatalogExercise } from "../db";
 import { targetsOf } from "./anatomy";
 
-export const EQUIPMENT_AR: Record<string, string> = {
-  machine: "جهاز",
-  cable: "كيبل (حبل)",
-  dumbbell: "دمبل",
-  barbell: "بار حديد",
-  "body only": "وزن الجسم",
-  kettlebells: "كيتل بل",
-  bands: "مطاط",
-  "e-z curl bar": "بار زد",
-  "medicine ball": "كرة طبية",
-  "exercise ball": "كرة تمارين",
-  "foam roll": "فوم رول",
-  other: "أخرى",
-};
-
 const cap = (s: string) => s.replace(/\b\w/g, (c) => c.toUpperCase());
 
-/** "Machine · جهاز" */
+/** "E-Z Curl Bar" */
 export function equipmentLabel(e: string): string {
-  return EQUIPMENT_AR[e] ? `${cap(e)} · ${EQUIPMENT_AR[e]}` : cap(e);
+  return cap(e);
 }
 
 /**

@@ -229,7 +229,7 @@ export default function Logger() {
                 setMenu(null);
               }}
             >
-              ⇄ Swap: same muscle, other equipment · استبدال
+              ⇄ Swap for same-muscle exercise
             </button>
             <Link className="btn" to={`/exercise/${encodeURIComponent(draft.exercises[menu].exerciseId)}`}>
               Exercise details & history
@@ -247,7 +247,7 @@ export default function Logger() {
         )}
       </Sheet>
 
-      <Sheet open={swap !== null} onClose={() => setSwap(null)} title="Swap exercise · استبدال التمرين">
+      <Sheet open={swap !== null} onClose={() => setSwap(null)} title="Swap exercise">
         {swap !== null && byId.get(draft.exercises[swap]?.exerciseId) && (
           <Alternatives
             ex={byId.get(draft.exercises[swap].exerciseId)!}
@@ -344,7 +344,7 @@ function ExerciseBlock({
         </button>
       </div>
       {showNote && (
-        <textarea className="input bidi" dir="auto" placeholder="Note (English or عربي)" value={e.note ?? ""} onChange={(v) => onNote(v.target.value)} />
+        <textarea className="input bidi" dir="auto" placeholder="Note" value={e.note ?? ""} onChange={(v) => onNote(v.target.value)} />
       )}
       <div className="set-grid head">
         <span className="center">Set</span>

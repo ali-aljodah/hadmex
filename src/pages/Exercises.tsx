@@ -8,7 +8,7 @@ import { Sheet, Thumb, TopBar } from "../components/ui";
 import { MiniMap } from "../components/BodyMap";
 import { muscleLabel } from "../lib/muscles";
 import { FINE_INFO, FINE_ORDER, fineLabel, targetsOf, type Fine } from "../lib/anatomy";
-import { EQUIPMENT_AR, equipmentLabel } from "../lib/alternatives";
+import { equipmentLabel } from "../lib/alternatives";
 
 /**
  * Exercise library. With ?pick=log or ?pick=routine:<id> it becomes a multi-select picker
@@ -35,8 +35,8 @@ export default function Exercises() {
       if (muscle && !targetsOf(e).primary.includes(muscle as Fine)) return false;
       if (equip && e.equipment !== equip) return false;
       if (words.length) {
-        const t = targetsOf(e).primary.map((f) => `${FINE_INFO[f].en} ${FINE_INFO[f].ar}`).join(" ");
-        const hay = `${e.name} ${e.equipment} ${EQUIPMENT_AR[e.equipment] ?? ""} ${e.primary.join(" ")} ${t}`.toLowerCase();
+        const t = targetsOf(e).primary.map((f) => `${FINE_INFO[f].en} ${FINE_INFO[f].latin}`).join(" ");
+        const hay = `${e.name} ${e.equipment} ${e.primary.join(" ")} ${t}`.toLowerCase();
         return words.every((w) => hay.includes(w));
       }
       return true;
@@ -76,8 +76,8 @@ export default function Exercises() {
         }
       />
       <div className="search stack">
-        <input className="input bidi" dir="auto" placeholder="Search: name, muscle, عضلة، جهاز…" value={q} onChange={(e) => setQ(e.target.value)} />
-        <div className="filter-label">Muscle · العضلة</div>
+        <input className="input bidi" dir="auto" placeholder="Search by name, muscle or equipment" value={q} onChange={(e) => setQ(e.target.value)} />
+        <div className="filter-label">Muscle</div>
         <div className="chips">
           <button className={`chip ${onlyFav ? "on" : ""}`} onClick={() => setOnlyFav(!onlyFav)}>
             ★ Favorites
@@ -88,10 +88,10 @@ export default function Exercises() {
             </button>
           ))}
         </div>
-        <div className="filter-label">Equipment · الأداة</div>
+        <div className="filter-label">Equipment</div>
         <div className="chips">
           <button className={`chip ${equip === "" ? "on" : ""}`} onClick={() => setEquip("")}>
-            All · الكل
+            All
           </button>
           {EQUIPMENT.map((x) => (
             <button key={x} className={`chip ${equip === x ? "on" : ""}`} onClick={() => setEquip(equip === x ? "" : x)}>
@@ -107,7 +107,7 @@ export default function Exercises() {
               {equip && ` · ${equipmentLabel(equip)}`}
             </span>
             <button className="btn sm ghost" onClick={() => { setMuscle(""); setEquip(""); }}>
-              Clear · مسح
+              Clear
             </button>
           </div>
         )}
@@ -191,7 +191,7 @@ function CreateExercise({ open, onClose }: { open: boolean; onClose: () => void 
   return (
     <Sheet open={open} onClose={onClose} title="New exercise">
       <div className="stack">
-        <input className="input bidi" dir="auto" placeholder="Name (English or عربي)" value={name} onChange={(e) => setName(e.target.value)} />
+        <input className="input bidi" dir="auto" placeholder="Exercise name" value={name} onChange={(e) => setName(e.target.value)} />
         <select className="input" value={muscle} onChange={(e) => setMuscle(e.target.value)}>
           {MUSCLES.map((m) => (
             <option key={m} value={m}>
